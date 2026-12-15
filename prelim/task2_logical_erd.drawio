@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T12:00:00.000Z" agent="5.0" version="24.7.17" type="device">
+  <diagram id="logical-erd" name="Task 2 Logical ERD">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title2" value="ToolShare - Logical ERD (Task 2 - Resolved Junction Tables &amp; Keys)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="600" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- member -->
+        <mxCell id="tbl_member" value="member" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="220" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_pk" value="PK | member_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_member"><mxGeometry y="30" width="220" height="26" as="geometry"/></mxCell>
+        <mxCell id="m_c1" value="     | member_name : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_member"><mxGeometry y="56" width="220" height="26" as="geometry"/></mxCell>
+        <mxCell id="m_c2" value="     | phone : VARCHAR(20)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_member"><mxGeometry y="82" width="220" height="26" as="geometry"/></mxCell>
+        <mxCell id="m_c3" value="     | join_date : DATE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_member"><mxGeometry y="108" width="220" height="26" as="geometry"/></mxCell>
+
+        <!-- borrowing (Junction) -->
+        <mxCell id="tbl_borrowing" value="borrowing (Junction)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="120" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_pk" value="PK | borrow_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_borrowing"><mxGeometry y="30" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="b_fk1" value="FK | member_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl_borrowing"><mxGeometry y="56" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="b_fk2" value="FK | tool_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl_borrowing"><mxGeometry y="82" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="b_c1" value="     | borrow_date : DATE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_borrowing"><mxGeometry y="108" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="b_c2" value="     | return_date : DATE (NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_borrowing"><mxGeometry y="134" width="230" height="26" as="geometry"/></mxCell>
+
+        <!-- tool -->
+        <mxCell id="tbl_tool" value="tool" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="790" y="120" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_pk" value="PK | tool_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_tool"><mxGeometry y="30" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="t_c1" value="     | tool_name : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_tool"><mxGeometry y="56" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="t_c2" value="     | category : VARCHAR(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_tool"><mxGeometry y="82" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="t_c3" value="     | purchase_date : DATE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_tool"><mxGeometry y="108" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="t_fk1" value="FK | location_code : VARCHAR(10)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl_tool"><mxGeometry y="134" width="230" height="26" as="geometry"/></mxCell>
+
+        <!-- storage_location -->
+        <mxCell id="tbl_loc" value="storage_location" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="155" width="230" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_pk" value="PK | location_code : VARCHAR(10)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_loc"><mxGeometry y="30" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="l_c1" value="     | description : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_loc"><mxGeometry y="56" width="230" height="26" as="geometry"/></mxCell>
+
+        <!-- member_certification (Junction) -->
+        <mxCell id="tbl_mc" value="member_certification (Junction)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="160" y="430" width="240" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="mc_pk1" value="PK, FK | member_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_mc"><mxGeometry y="30" width="240" height="26" as="geometry"/></mxCell>
+        <mxCell id="mc_pk2" value="PK, FK | cert_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_mc"><mxGeometry y="56" width="240" height="26" as="geometry"/></mxCell>
+        <mxCell id="mc_c1" value="          | completion_date : DATE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_mc"><mxGeometry y="82" width="240" height="26" as="geometry"/></mxCell>
+
+        <!-- certification -->
+        <mxCell id="tbl_cert" value="certification" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="460" y="610" width="220" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_pk" value="PK | cert_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_cert"><mxGeometry y="30" width="220" height="26" as="geometry"/></mxCell>
+        <mxCell id="c_c1" value="     | cert_name : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl_cert"><mxGeometry y="56" width="220" height="26" as="geometry"/></mxCell>
+
+        <!-- tool_requirement (Junction) -->
+        <mxCell id="tbl_tr" value="tool_requirement (Junction)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="430" width="230" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_pk1" value="PK, FK | tool_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_tr"><mxGeometry y="30" width="230" height="26" as="geometry"/></mxCell>
+        <mxCell id="tr_pk2" value="PK, FK | cert_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl_tr"><mxGeometry y="56" width="230" height="26" as="geometry"/></mxCell>
+
+        <!-- Crow's Foot Connectors -->
+        <mxCell id="rel1" value="1 : 0..*" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;endFill=0;" edge="1" parent="1" source="tbl_member" target="tbl_borrowing"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel2" value="0..* : 1" style="endArrow=ERmandOne;startArrow=ERzeroToMany;html=1;endFill=0;" edge="1" parent="1" source="tbl_borrowing" target="tbl_tool"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel3" value="0..* : 1" style="endArrow=ERmandOne;startArrow=ERzeroToMany;html=1;endFill=0;" edge="1" parent="1" source="tbl_tool" target="tbl_loc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel4" value="1 : 0..*" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;endFill=0;" edge="1" parent="1" source="tbl_member" target="tbl_mc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel5" value="0..* : 1" style="endArrow=ERmandOne;startArrow=ERzeroToMany;html=1;endFill=0;" edge="1" parent="1" source="tbl_mc" target="tbl_cert"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel6" value="1 : 0..*" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;endFill=0;" edge="1" parent="1" source="tbl_tool" target="tbl_tr"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rel7" value="0..* : 1" style="endArrow=ERmandOne;startArrow=ERzeroToMany;html=1;endFill=0;" edge="1" parent="1" source="tbl_tr" target="tbl_cert"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
