@@ -1,0 +1,12 @@
+﻿After REVOKE SELECT:
+Command: SELECT * FROM vw_project_task_summary;
+Result: mysql: [Warning] Using a password on the command line interface can be insecure. ERROR 1044 (42000): Access denied for user 'tasktracker_report'@'localhost' to database 'task_tracker_w13'
+After RESTORE GRANT SELECT:
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+
+| project_id | project_name               | owner_username | total_tasks | done_tasks | in_progress_tasks | todo_tasks |
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+
+|          1 | Capstone Task Tracker      | erika_dev      |           3 |          2 |                 1 |          0 |
+|          2 | Campus Event Scheduler     | erika_dev      |           2 |          0 |                 1 |          1 |
+|          3 | Library Equipment Lending  | marco_ui       |           1 |          0 |                 0 |          1 |
+|          4 | Unassigned Backlog Sandbox | claire_qa      |           0 |          0 |                 0 |          0 |
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+

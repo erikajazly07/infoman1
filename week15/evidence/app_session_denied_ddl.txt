@@ -1,0 +1,2 @@
+﻿Command: CREATE TABLE unauthorized_ddl_test (id INT PRIMARY KEY);
+Result: mysql: [Warning] Using a password on the command line interface can be insecure. ERROR 1142 (42000) at line 1: CREATE command denied to user 'tasktracker_app'@'localhost' for table 'unauthorized_ddl_test'
