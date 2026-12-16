@@ -1,0 +1,15 @@
+SELECT VERSION() AS mysql_server_version;
+USE task_tracker_w13;
+SHOW TABLES;
+SHOW CREATE TABLE app_users;
+SHOW CREATE TABLE projects;
+SHOW CREATE TABLE tasks;
+SELECT p.id, p.project_name, p.owner_id, COUNT(t.id) AS task_count FROM projects p LEFT JOIN tasks t ON t.project_id = p.id WHERE p.id = 1 GROUP BY p.id, p.project_name, p.owner_id;
+SELECT id, title, status, project_id FROM tasks WHERE project_id = 1 ORDER BY id ASC;
+SELECT project_id, project_name, total_tasks, completed_tasks, in_progress_tasks FROM vw_project_task_summary WHERE project_id = 1;
+UPDATE tasks SET status = 'DONE' WHERE id = 3;
+SELECT project_id, project_name, total_tasks, completed_tasks, in_progress_tasks FROM vw_project_task_summary WHERE project_id = 1;
+UPDATE tasks SET status = 'IN_PROGRESS' WHERE id = 3;
+INSERT INTO projects (project_name, owner_id) VALUES ('Capstone Task Tracker', 1);
+INSERT INTO projects (project_name, owner_id) VALUES ('Orphan Project Test', 9999);
+INSERT INTO tasks (title, status, project_id) VALUES ('Invalid Status Task', 'ARCHIVED', 1);
