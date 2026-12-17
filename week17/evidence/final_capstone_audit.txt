@@ -1,0 +1,82 @@
+﻿+-------------------------+------------+
+| TABLE_NAME              | TABLE_TYPE |
++-------------------------+------------+
+| app_users               | BASE TABLE |
+| courses                 | BASE TABLE |
+| departments             | BASE TABLE |
+| employees               | BASE TABLE |
+| enrollments             | BASE TABLE |
+| pet                     | BASE TABLE |
+| projects                | BASE TABLE |
+| students                | BASE TABLE |
+| tags                    | BASE TABLE |
+| task_tags               | BASE TABLE |
+| task_transfers          | BASE TABLE |
+| tasks                   | BASE TABLE |
+| user_profiles           | BASE TABLE |
+| vw_project_task_summary | VIEW       |
+| vw_task_details         | VIEW       |
++-------------------------+------------+
++----------------+-----------------------------+-----------------+
+| TABLE_NAME     | CONSTRAINT_NAME             | CONSTRAINT_TYPE |
++----------------+-----------------------------+-----------------+
+| app_users      | chk_app_users_email_format  | CHECK           |
+| app_users      | chk_app_users_username_len  | CHECK           |
+| app_users      | fk_app_users_profile        | FOREIGN KEY     |
+| app_users      | PRIMARY                     | PRIMARY KEY     |
+| app_users      | uq_app_users_email          | UNIQUE          |
+| app_users      | uq_app_users_profile_id     | UNIQUE          |
+| app_users      | uq_app_users_username       | UNIQUE          |
+| courses        | PRIMARY                     | PRIMARY KEY     |
+| courses        | UK61og8rbqdd2y28rx2et5fdnxd | UNIQUE          |
+| departments    | PRIMARY                     | PRIMARY KEY     |
+| departments    | UKj6cwks7xecs5jov19ro8ge3qk | UNIQUE          |
+| employees      | FKgy4qe3dnqrm3ktd76sxp7n4c2 | FOREIGN KEY     |
+| employees      | PRIMARY                     | PRIMARY KEY     |
+| enrollments    | FK8kf1u1857xgo56xbfmnif2c51 | FOREIGN KEY     |
+| enrollments    | FKho8mcicp4196ebpltdn9wl6co | FOREIGN KEY     |
+| enrollments    | PRIMARY                     | PRIMARY KEY     |
+| enrollments    | uk_student_course           | UNIQUE          |
+| pet            | PRIMARY                     | PRIMARY KEY     |
+| pet            | UKk92of6wx70ej50626uc0vvdm7 | UNIQUE          |
+| projects       | chk_projects_name_len       | CHECK           |
+| projects       | fk_projects_owner           | FOREIGN KEY     |
+| projects       | PRIMARY                     | PRIMARY KEY     |
+| projects       | uq_projects_project_name    | UNIQUE          |
+| students       | PRIMARY                     | PRIMARY KEY     |
+| tags           | chk_tags_label_not_blank    | CHECK           |
+| tags           | PRIMARY                     | PRIMARY KEY     |
+| tags           | uq_tags_label               | UNIQUE          |
+| task_tags      | fk_task_tags_tag            | FOREIGN KEY     |
+| task_tags      | fk_task_tags_task           | FOREIGN KEY     |
+| task_tags      | PRIMARY                     | PRIMARY KEY     |
+| task_transfers | chk_tt_diff_projects        | CHECK           |
+| task_transfers | fk_tt_from_project          | FOREIGN KEY     |
+| task_transfers | fk_tt_task                  | FOREIGN KEY     |
+| task_transfers | fk_tt_to_project            | FOREIGN KEY     |
+| task_transfers | PRIMARY                     | PRIMARY KEY     |
+| tasks          | chk_tasks_title_not_blank   | CHECK           |
+| tasks          | chk_tasks_valid_status      | CHECK           |
+| tasks          | fk_tasks_project            | FOREIGN KEY     |
+| tasks          | PRIMARY                     | PRIMARY KEY     |
+| user_profiles  | PRIMARY                     | PRIMARY KEY     |
++----------------+-----------------------------+-----------------+
++--------------------+-----------+
+| User               | Host      |
++--------------------+-----------+
+| tasktracker_app    | localhost |
+| tasktracker_report | localhost |
++--------------------+-----------+
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+
+| project_id | project_name               | owner_username | total_tasks | done_tasks | in_progress_tasks | todo_tasks |
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+
+|          1 | Capstone Task Tracker      | erika_dev      |           3 |          2 |                 1 |          0 |
+|          2 | Campus Event Scheduler     | erika_dev      |           2 |          0 |                 1 |          1 |
+|          3 | Library Equipment Lending  | marco_ui       |           1 |          0 |                 0 |          1 |
+|          4 | Unassigned Backlog Sandbox | claire_qa      |           0 |          0 |                 0 |          0 |
++------------+----------------------------+----------------+-------------+------------+-------------------+------------+
++--------------+------------------------+
+| orphan_tasks | invalid_self_transfers |
++--------------+------------------------+
+|            0 |                      0 |
++--------------+------------------------+
